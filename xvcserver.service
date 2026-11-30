@@ -1,0 +1,22 @@
+[Unit]
+Description=Xilinx Virtual Cable (XVC 1.0) server on RK3588 GPIO
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=10
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/xvcserver
+# Always come back, whether it crashes or exits cleanly.
+Restart=always
+RestartSec=1
+# Prefer staying in RAM and make the OOM killer look elsewhere first.
+Nice=-5
+OOMScoreAdjust=-500
+LimitMEMLOCK=8M
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
