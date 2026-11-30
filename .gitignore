@@ -1,0 +1,5 @@
+xvcserver
+*.o
+*.zip
+__pycache__/
+*.pyc
